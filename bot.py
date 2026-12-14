@@ -7,9 +7,7 @@ from telebot import types
 import os, threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 TOKEN = os.environ.get("BOT_TOKEN", "ВСТАВЬ_ТОКЕН_СЮДА")
-bot = telebot.TeleBotimport os, threading
-from http.server import BaseHTTPRequestHandler, HTTPServer
-TOKEN = os.environ.get("BOT_TOKEN", "ВСТАВЬ_ТОКЕН_СЮДА")(TOKEN)
+bot = telebot.TeleBot(TOKEN)
 
 CITIES = ["Москва", "Санкт-Петербург", "Минск", "Алматы", "Киев", "Ереван"]
 CURRENCIES = ["₽", "€", "$"]

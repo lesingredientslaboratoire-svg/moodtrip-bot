@@ -589,17 +589,25 @@ def build_query(lat, lon, cats, radius):
 
 
 def overpass(query):
-    for url in OVERPASS:
-        try:
-            r = requests.post(url, data={"data": query}, headers={"User-Agent": UA}, timeout=35)
-            if r.status_code == 200:
-                return r.json().get("elements", [])
-            print("overpass", url, r.status_code)
-        except Exception as e:
-            print("overpass exc", url, repr(e)[:150])
+    for attempt in range(2):
+        for url in OVERPASS:
+            try:
+                r = requests.post(
+                    url, data={"data": query},
+                    headers={"User-Agent": UA, "Accept": "application/json"},
+                    timeout=25,
+                )
+                if r.status_code == 200:
+                    try:
+                        return r.json().get("elements", [])
+                    except Exception:
+                        print("overpass bad json", url, r.text[:120])
+                else:
+                    print("overpass", url, r.status_code, r.text[:120])
+            except Exception as e:
+                print("overpass exc", url, repr(e)[:150])
+        time.sleep(2)
     return None
-
-
 def classify(t):
     cats = []
     if t.get("tourism") in ("zoo", "aquarium", "theme_park") or t.get("leisure") in ("water_park", "amusement_arena", "miniature_golf"):

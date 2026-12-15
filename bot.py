@@ -528,7 +528,12 @@ GID_CATS = [
     ("kids", "🧸 Для детей"),
 ]
 GID_TITLES = dict(GID_CATS)
-OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
+OVERPASS = [
+    "https://overpass-api.de/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter",
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
+]
 KINDS = {
     "museum": "музей", "gallery": "галерея", "attraction": "достопримечательность",
     "viewpoint": "смотровая площадка", "zoo": "зоопарк", "aquarium": "аквариум",
